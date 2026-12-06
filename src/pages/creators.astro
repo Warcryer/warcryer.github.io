@@ -1,0 +1,65 @@
+---
+// The creator programme (decision 77 in the service's STATUS): what a creator gets, how credit works, and the
+// creator terms (#terms). Applying and the creator's own page are on the service: app.warcryer.org/creators.
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { DISCORD } from "../data/site";
+
+const APPLY = "https://app.warcryer.org/creators";
+const TERMS_VERSION = "2026-12";
+---
+<Base title="Creators: bring your community to Warcryer" description="Stream or make videos about MMOs? Bring alliances to Warcryer and earn 25% of what each pays in its first 12 months. Your own link, your own code, your own dashboard." bodyClass="page">
+<section class="hero">
+  <Crumbs items={[["Warcryer", "/"], ["Creators", "/creators/"]]} />
+  <img class="emblem small" src="/emblem.svg" alt="" width="96" height="96">
+  <h1>Creators</h1>
+  <p class="lede">Stream or make videos about MMOs? Bring alliances to Warcryer and earn <strong>25%</strong> of what each one pays in its first <strong>12 months</strong>.</p>
+  <div class="actions">
+    <a class="btn big" href={APPLY}>Apply with Discord</a>
+  </div>
+  <p class="fine">Warcryer is free while in beta. Founding creators who join now keep these terms when paid plans start.</p>
+</section>
+
+<section>
+  <div class="cards three">
+    <article>
+      <h3>Your own address</h3>
+      <p>warcryer.org/yourname: a page that names you, links your channels and hands your viewers your code. Add one per platform to see which audience comes.</p>
+    </article>
+    <article>
+      <h3>Your own code</h3>
+      <p>A word made from your name, easy to say on stream. An alliance started with it is yours to be credited for, however your viewer found their way to us.</p>
+    </article>
+    <article>
+      <h3>Your own dashboard</h3>
+      <p>Visits to each of your addresses, the alliances you brought and how big they are, and, once paid plans start, what you earned.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps left wide-steps">
+    <li><strong>Apply</strong> at <a href={APPLY}>app.warcryer.org/creators</a>, signed in with Discord. Tell us your channels and your audience. We read each application ourselves.</li>
+    <li><strong>Get approved</strong> and receive your address and code. During the beta your code is also the key that lets a new alliance in, so you have something your viewers cannot get elsewhere.</li>
+    <li><strong>Show Warcryer</strong> to your audience: on stream, in a video, in your guild. Put your address in your descriptions and panels.</li>
+    <li><strong>Earn</strong> 25% of what each alliance you brought pays in its first 12 months of paying, once paid plans start.</li>
+  </ol>
+  <p class="intro">Questions first? Ask on the <a href={DISCORD}>Warcryer Discord</a>.</p>
+</section>
+
+<section class="doc-section" id="terms">
+  <h2>Creator terms</h2>
+  <p class="fine">Version {TERMS_VERSION}. These terms add to the <a href="/terms/">terms of use</a>.</p>
+  <ol class="terms-list">
+    <li><strong>Who can take part.</strong> Anyone 18 or older with an audience of MMO players who applies and is approved. We approve by hand and may say no without giving a reason.</li>
+    <li><strong>What earns credit.</strong> An alliance started on Warcryer with your code. Joining an alliance that already exists earns nothing, and neither does an alliance you or your own team start or run. When the beta ends and a code is no longer needed to start an alliance, a visit to one of your addresses in the 90 days before the alliance is started will count too; a code typed by its owner always wins over a visit.</li>
+    <li><strong>What you earn.</strong> 25% of what an alliance you brought pays for Warcryer in its first 12 months of paying, after taxes, refunds and chargebacks. Nothing is earned during the free beta. How and when we pay out, and any minimum amount, will be set out here before anything is earned. If you were approved as a <strong>founding creator</strong>, your percentage and number of months stay as they are, whatever later versions of these terms say.</li>
+    <li><strong>Saying you are paid.</strong> You must make clear to your audience that you are paid for bringing people to Warcryer, in the way your platform and the law where you and your audience are require (for example &ldquo;sponsored&rdquo;, &ldquo;ad&rdquo; or &ldquo;affiliate link&rdquo;, and your platform's paid-promotion setting).</li>
+    <li><strong>What you may not do.</strong> Say things about Warcryer that are not true; promise features or prices we have not announced; spam people or communities; buy ads on the name Warcryer; pretend to be Warcryer or its staff; or offer people money or goods to start an alliance with your code.</li>
+    <li><strong>Pausing and ending.</strong> You can leave at any time by telling us. We can pause or end your part in the programme, with a reason, if these terms are broken; alliances you brought before keep counting for you unless they were brought by breaking these terms.</li>
+    <li><strong>Changes.</strong> We may change these terms. We will tell approved creators before a change takes effect, and a change never takes away what you already earned.</li>
+    <li><strong>What we keep about you.</strong> Your creator name, channels, the business email you gave, your Discord account, your answers on the application, and the counts of visits to your addresses. Nothing is kept about the people who visit your addresses: a visit is only a number per address and day. See the <a href="/privacy/">privacy policy</a>.</li>
+  </ol>
+</section>
+</Base>

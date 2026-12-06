@@ -1,0 +1,118 @@
+---
+// A creator's landing page (decision 77 in the service's STATUS). nginx serves this one page for any
+// warcryer.org/<address> that is not a page of the site; the script asks /api/creator who the address belongs
+// to (that ask is the visit the creator sees counted) and fills the page in. Nothing is stored in the visitor's
+// browser: during the beta an alliance is started with a code, and this page hands the visitor the creator's.
+import Base from "../layouts/Base.astro";
+import { DISCORD, LATEST } from "../data/site";
+---
+<Base title="You were invited to Warcryer" description="Warcryer: run your alliance, voice built in. Free while in beta." bodyClass="page invited" image="voice.jpg" noindex>
+<section class="hero" data-invite hidden>
+  <img class="emblem small" src="/emblem.svg" alt="" width="96" height="96">
+  <p class="eyebrow" data-from>Invited by a creator</p>
+  <h1>Run your alliance. Voice built in.</h1>
+  <p class="lede">Warcryer is one Windows app for your clan or alliance: plan operations and fill the roster, then fight with voice that follows the chain of command. Points and loot, chat in fourteen languages, and allies included. Free while in beta.</p>
+  <div class="invite-code">
+    <span>Your code to start an alliance</span>
+    <code data-code></code>
+    <button type="button" class="btn small" data-copy>Copy</button>
+  </div>
+  <div class="actions">
+    <a class="btn big" href={LATEST} data-download>Download for Windows</a>
+    <a class="btn quiet big" href="/">See what it does</a>
+  </div>
+  <p class="fine" data-channels-line hidden>Find <span data-name></span> on <span data-channels></span>.</p>
+</section>
+
+<section data-invite hidden>
+  <h2>Three steps</h2>
+  <ol class="steps left wide-steps">
+    <li><strong>Download and install</strong> the app. Windows 10 or 11.</li>
+    <li><strong>Sign in with Discord.</strong> Your browser opens; approve, and the app carries on by itself.</li>
+    <li><strong>Start your alliance</strong> and type the code <code data-code></code> when the app asks for it. Then invite your clans with a link.</li>
+  </ol>
+  <p class="intro">Joining an alliance that already uses Warcryer? You need no code: ask its leader for an invite link. Questions go to the <a href={DISCORD}>Warcryer Discord</a>.</p>
+</section>
+
+<section class="hero" data-missing hidden>
+  <img class="emblem small" src="/emblem.svg" alt="" width="96" height="96">
+  <h1>This page does not exist</h1>
+  <p class="lede">No creator has this address, or their page is paused. Warcryer itself is right here.</p>
+  <div class="actions">
+    <a class="btn big" href="/">Go to warcryer.org</a>
+  </div>
+</section>
+
+<section class="hero" data-waiting>
+  <img class="emblem small" src="/emblem.svg" alt="" width="96" height="96">
+  <p class="lede" data-waiting-text>Loading your invitation…</p>
+</section>
+</Base>
+
+<script>
+  import { loadRelease } from "../scripts/release";
+
+  type Landing = { name: string; channels: string[]; games: string; code: string };
+  const slug = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, "").toLowerCase();
+  const all = (sel: string) => Array.from(document.querySelectorAll<HTMLElement>(sel));
+  const show = (sel: string, on: boolean) => all(sel).forEach((el) => (el.hidden = !on));
+
+  /** A channel address as a short name: "Twitch", "YouTube", or the site's own name. */
+  function platform(href: string): string {
+    const host = new URL(href).hostname.replace(/^www\.|^m\./, "");
+    const known: Record<string, string> = { "twitch.tv": "Twitch", "youtube.com": "YouTube", "youtu.be": "YouTube", "kick.com": "Kick", "tiktok.com": "TikTok", "x.com": "X", "twitter.com": "X", "discord.gg": "Discord", "discord.com": "Discord" };
+    return known[host] ?? host;
+  }
+
+  function fill(l: Landing) {
+    document.title = `${l.name} invited you to Warcryer`;
+    all("[data-from]").forEach((el) => (el.textContent = `${l.name} invited you`));
+    all("[data-code]").forEach((el) => (el.textContent = l.code));
+    all("[data-name]").forEach((el) => (el.textContent = l.name));
+    const list = all("[data-channels]")[0];
+    if (list && l.channels.length) {
+      l.channels.forEach((href, i) => {
+        if (i) list.append(i === l.channels.length - 1 ? " and " : ", ");
+        const a = document.createElement("a");
+        a.href = href;
+        a.rel = "noopener nofollow";
+        a.textContent = platform(href);
+        list.append(a);
+      });
+      show("[data-channels-line]", true);
+    }
+    const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
+    copy?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(l.code);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Select it and copy";
+      }
+      setTimeout(() => (copy.textContent = "Copy"), 2500);
+    });
+    show("[data-waiting]", false);
+    show("[data-invite]", true);
+    loadRelease().then((r) => {
+      const button = document.querySelector<HTMLAnchorElement>("[data-download]");
+      if (r && button) button.href = r.url;
+    });
+  }
+
+  function missing() {
+    document.title = "Page not found · Warcryer";
+    show("[data-waiting]", false);
+    show("[data-missing]", true);
+  }
+
+  fetch(`/api/creator?slug=${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } })
+    .then(async (res) => {
+      if (res.status === 404) return missing();
+      if (!res.ok) throw new Error(String(res.status));
+      fill((await res.json()) as Landing);
+    })
+    .catch(() => {
+      const text = document.querySelector("[data-waiting-text]");
+      if (text) text.textContent = "The invitation could not be loaded just now. Reload the page in a moment.";
+    });
+</script>

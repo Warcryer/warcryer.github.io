@@ -18,7 +18,7 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith("/404/") && !notListed.has(page),
+      filter: (page) => !page.endsWith("/404/") && !page.endsWith("/invited/") && !notListed.has(page),
       serialize: (item) => (learnDates.has(item.url) ? { ...item, lastmod: learnDates.get(item.url) } : item),
     }),
   ],

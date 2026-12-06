@@ -459,3 +459,13 @@ table.facts tbody th { width: 24%; white-space: nowrap; }
   table.facts tbody td { padding-top: 4px; }
 }
 .inline-link { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* A creator's landing page (src/pages/invited.astro). */
+.eyebrow { color: var(--gold-bright); letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; margin: 0 0 .6em; }
+.invite-code { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 1.8em auto .2em; padding: 14px 22px; border: 1px solid var(--gold-dim); border-radius: 2px; background: rgb(200 164 90 / .06); }
+.invite-code span { color: var(--muted); font-size: .9rem; }
+.invite-code code { color: var(--gold-bright); font-size: 1.6rem; letter-spacing: .12em; font-weight: 600; background: none; }
+.steps code { color: var(--gold-bright); }
+.terms-list { max-width: 74ch; padding-left: 1.4em; color: var(--muted); }
+.terms-list li { margin: .8em 0; }
+.terms-list strong { color: var(--text, inherit); }
